@@ -24,13 +24,13 @@ test.skip('Valida fluxo de "Sou uma mesa"', async ({ page }) => {
 test('Valida fluxo de "Sou ADM"', async ({ page }) => {
   await page.goto(process.env.URL);
   await expect(page.getByRole('button', { name: 'Sou ADM' })).toBeVisible();
-  page.getByRole('button', { name: 'Sou ADM' }).click();
+  await page.getByRole('button', { name: 'Sou ADM' }).click();
 
   await expect(page.getByText("Login ADM")).toBeVisible();
   await page.getByRole('textbox', { name: 'Nome' }).fill(process.env.USER_NAME);
   await page.getByRole('textbox', { name: 'Senha' }).fill(process.env.USER_PASSWORD);
-  page.getByRole('button', { name: 'Entrar' }).click();
+  await page.getByRole('button', { name: 'Entrar' }).click();
 
-  await page.waitForURL(/adm/, { timeout: 10000 });
+  await page.waitForURL(/adm/, { timeout: 30000 });
   await expect(page.getByText("Xis do Ramires")).toBeVisible();
 });

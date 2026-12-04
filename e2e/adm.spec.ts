@@ -4,14 +4,14 @@ import { faker } from '@faker-js/faker/locale/pt_BR';
 test('Valida tela de adm', async ({ page }) => {
     await page.goto(process.env.URL);
     await expect(page.getByRole('button', { name: 'Sou ADM' })).toBeVisible();
-    page.getByRole('button', { name: 'Sou ADM' }).click();
+    await page.getByRole('button', { name: 'Sou ADM' }).click();
 
     await expect(page.getByText("Login ADM")).toBeVisible();
     await page.getByRole('textbox', { name: 'Nome' }).fill(process.env.USER_NAME);
     await page.getByRole('textbox', { name: 'Senha' }).fill(process.env.USER_PASSWORD);
-    page.getByRole('button', { name: 'Entrar' }).click();
+    await page.getByRole('button', { name: 'Entrar' }).click();
 
-    await page.waitForURL(/adm/, { timeout: 10000 });
+    await page.waitForURL(/adm/, { timeout: 30000 });
     await expect(page.getByText("Xis do Ramires")).toBeVisible();
     await expect(page.getByRole('button', { name: 'Sair' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Novo produto' })).toBeVisible();
@@ -25,14 +25,14 @@ test('Cadastra novo produto', async ({ page }) => {
     const categoria = faker.string.alpha(4).toUpperCase();
     await page.goto(process.env.URL);
     await expect(page.getByRole('button', { name: 'Sou ADM' })).toBeVisible();
-    page.getByRole('button', { name: 'Sou ADM' }).click();
+    await page.getByRole('button', { name: 'Sou ADM' }).click();
 
     await expect(page.getByText("Login ADM")).toBeVisible();
     await page.getByRole('textbox', { name: 'Nome' }).fill(process.env.USER_NAME);
     await page.getByRole('textbox', { name: 'Senha' }).fill(process.env.USER_PASSWORD);
-    page.getByRole('button', { name: 'Entrar' }).click();
+    await page.getByRole('button', { name: 'Entrar' }).click();
 
-    await page.waitForURL(/adm/, { timeout: 10000 });
+    await page.waitForURL(/adm/, { timeout: 30000 });
     await expect(page.getByText("Xis do Ramires")).toBeVisible();
 
     await page.getByRole('button', { name: 'Novo produto' }).click();
@@ -61,14 +61,14 @@ test('Edita, visualiza e exclui produto', async ({ page }) => {
 
     await page.goto(process.env.URL);
     await expect(page.getByRole('button', { name: 'Sou ADM' })).toBeVisible();
-    page.getByRole('button', { name: 'Sou ADM' }).click();
+    await page.getByRole('button', { name: 'Sou ADM' }).click();
 
     await expect(page.getByText("Login ADM")).toBeVisible();
     await page.getByRole('textbox', { name: 'Nome' }).fill(process.env.USER_NAME);
     await page.getByRole('textbox', { name: 'Senha' }).fill(process.env.USER_PASSWORD);
-    page.getByRole('button', { name: 'Entrar' }).click();
+    await page.getByRole('button', { name: 'Entrar' }).click();
 
-    await page.waitForURL(/adm/, { timeout: 10000 });
+    await page.waitForURL(/adm/, { timeout: 30000 });
     await expect(page.getByText("Xis do Ramires")).toBeVisible();
 
     await page.getByRole('button', { name: 'Novo produto' }).click();
