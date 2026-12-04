@@ -101,7 +101,7 @@ export default function Login() {
                             required
                         />
                         {erro && <p className="login-erro">{erro}</p>}
-                        <button type="submit">Entrar</button>
+                        <button type="submit" disabled={isLoading}>Entrar</button>
                     </form>
                 </div>
             )}

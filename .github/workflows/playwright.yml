@@ -75,7 +75,7 @@ jobs:
         env:
           URL: http://localhost:5173/
           USER_NAME: Admin
-          USER_PASSWORD: ${{ secrets.ADM_PASSWORD }}
+          USER_PASSWORD: ${{ secrets.ADM_PASSWORD || 'admin123' }}
         run: npx playwright test
 
       - uses: actions/upload-artifact@v4
